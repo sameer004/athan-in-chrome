@@ -25,7 +25,7 @@
       font: 17px/1.65 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
     a { color: var(--gold); }
-    img { max-width: 100%; display: block; }
+    img { max-width: 100%; height: auto; display: block; }
     .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
     h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; line-height: 1.1; margin: 0; }
 
@@ -61,7 +61,7 @@
     .btn.primary:hover { background: var(--gold-hi); }
     .btn.ghost { border: 1px solid var(--line); color: var(--text); }
     .note { color: var(--muted); font-size: 14px; margin-top: 18px; }
-    .shot { border-radius: 16px; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06); }
+    .shot { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; border-radius: 16px; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06); }
     .stars { position: absolute; inset: 0; pointer-events: none; background-image:
       radial-gradient(1px 1px at 12% 20%, #fff8, transparent), radial-gradient(1px 1px at 30% 70%, #fff6, transparent),
       radial-gradient(1px 1px at 55% 15%, #fff7, transparent), radial-gradient(1.5px 1.5px at 75% 40%, #fff5, transparent),
@@ -102,6 +102,25 @@
     .help h3 { font-size: 28px; margin-bottom: 10px; }
     .help p { color: var(--muted); margin: 0 0 20px; }
 
+    /* lightbox */
+    img.shot { cursor: zoom-in; transition: transform .2s; }
+    img.shot:hover { transform: scale(1.01); }
+    .lightbox { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 14px; padding: 4vmin; background: rgba(6,8,24,.92); backdrop-filter: blur(6px); cursor: zoom-out; }
+    .lightbox.open { display: flex; animation: lb-in .2s ease; }
+    .lightbox img { max-width: 100%; max-height: calc(100vh - 8vmin - 40px); width: auto; height: auto; border-radius: 10px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+    .lightbox p { color: var(--muted); font-size: 15px; margin: 0; text-align: center; }
+    .lightbox button { position: absolute; top: 14px; right: 16px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg2); color: var(--text); font-size: 24px; line-height: 1; cursor: pointer; }
+    @keyframes lb-in { from { opacity: 0; } to { opacity: 1; } }
+
+    /* developer */
+    .dev { padding: 56px 0; }
+    .dev-card { display: flex; align-items: center; gap: 22px; max-width: 720px; margin: 0 auto; background: var(--bg2); border: 1px solid var(--line); border-radius: 18px; padding: 24px 28px; }
+    .dev-avatar { flex: none; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--gold), var(--rose)); color: #1b1446; font-family: "Cormorant Garamond", serif; font-size: 26px; font-weight: 700; }
+    .dev-card .eyebrow { margin: 0 0 4px; font-size: 12px; }
+    .dev-card h3 { font-size: 26px; }
+    .dev-card p { color: var(--muted); margin: 4px 0 0; font-size: 15px; }
+    .dev-card .btn { margin-left: auto; padding: 11px 20px; white-space: nowrap; }
+
     footer { border-top: 1px solid var(--line); padding: 36px 0; color: var(--muted); font-size: 14px; }
     footer .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; }
     footer a { color: var(--muted); }
@@ -110,6 +129,17 @@
       .hero .wrap, .grid, .gallery, .support, .band .wrap { grid-template-columns: 1fr; }
       .hero { padding-top: 56px; }
       nav .links a:not(.keep) { display: none; }
+      .hero .wrap { gap: 36px; }
+    }
+    @media (max-width: 600px) {
+      .wrap { padding: 0 18px; }
+      section { padding: 64px 0; }
+      .hero { padding: 44px 0 56px; }
+      .hero p.lead { font-size: 17px; }
+      .ctas .btn { flex: 1 1 100%; justify-content: center; }
+      .shot { border-radius: 12px; }
+      .dev-card { flex-direction: column; text-align: center; }
+      .dev-card .btn { margin: 8px 0 0; }
     }
   </style>
 </head>
@@ -134,7 +164,7 @@
         <h1>Never miss a prayer <em>while you work.</em></h1>
         <p class="lead">At each prayer time, Athan in Chrome turns a paper prayer card over the tab you're using and plays the athan, with reminders, a Qibla finder, a prayer tracker and a monthly timetable.</p>
         <div class="ctas">
-          <a class="btn primary" href="https://chromewebstore.google.com/search/Athan%20in%20Chrome">Add to Chrome — it's free</a>
+          <a class="btn primary" href="https://chromewebstore.google.com/detail/athan-in-chrome/ndigljlppipekebifeihdidemhkjgpfo" target="_blank" rel="noopener">Add to Chrome — it's free</a>
           <a class="btn ghost" href="#features">See what it does</a>
         </div>
         <p class="note">Works in Chrome, Edge, Brave and other Chromium browsers. No account, no ads, no tracking.</p>
@@ -226,11 +256,66 @@
     </div>
   </section>
 
+  <section class="dev" id="developer">
+    <div class="wrap">
+      <div class="dev-card">
+        <div class="dev-avatar" aria-hidden="true">AH</div>
+        <div>
+          <p class="eyebrow">Developer</p>
+          <h3>Ahmed Hussain</h3>
+          <p>Built with care for the ummah. See more of my projects.</p>
+        </div>
+        <a class="btn ghost" href="https://ahmed-hussain-omega.vercel.app" target="_blank" rel="noopener">Visit my page →</a>
+      </div>
+    </div>
+  </section>
+
   <footer>
     <div class="wrap">
       <span>© 2026 Athan in Chrome</span>
       <span><a href="privacy.html">Privacy policy</a> · <a href="#support">Support</a> · <a href="https://github.com/sameer004/athan-in-chrome">GitHub</a></span>
     </div>
   </footer>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot, full view">
+    <button type="button" aria-label="Close">×</button>
+    <img alt="">
+    <p></p>
+  </div>
+  <script>
+    (function () {
+      var lb = document.getElementById('lightbox');
+      var big = lb.querySelector('img');
+      var cap = lb.querySelector('p');
+      var closeBtn = lb.querySelector('button');
+      var last = null;
+      function open(img) {
+        last = img;
+        big.src = img.currentSrc || img.src;
+        big.alt = img.alt;
+        var fc = img.closest('figure') && img.closest('figure').querySelector('figcaption');
+        cap.textContent = fc ? fc.textContent : img.alt;
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+      }
+      function close() {
+        lb.classList.remove('open');
+        document.body.style.overflow = '';
+        if (last) last.focus();
+      }
+      document.querySelectorAll('img.shot').forEach(function (img) {
+        img.tabIndex = 0;
+        img.setAttribute('role', 'button');
+        img.addEventListener('click', function () { open(img); });
+        img.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); }
+        });
+      });
+      lb.addEventListener('click', close);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lb.classList.contains('open')) close();
+      });
+    })();
+  </script>
 </body>
 </html>
