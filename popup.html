@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Salah / Namaz: Prayer Reminder</title>
+  <script src="theme-boot.js"></script>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body data-theme="isha">
+  <header>
+    <img src="icons/icon48.png" alt="" width="36" height="36">
+    <div class="who">
+      <h1>Salah / Namaz: Prayer Reminder</h1>
+      <p id="loc">Loading…</p>
+    </div>
+    <button id="preview" class="icon" title="Preview the next athan" aria-label="Preview the next athan">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+    </button>
+    <button id="timetable" class="icon" title="Monthly timetable" aria-label="Monthly timetable">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h2.5A1.5 1.5 0 0 1 21 5.5v14a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5v-14A1.5 1.5 0 0 1 4.5 4H7zM5 9v10h14V9zm2 2h3v3H7zm5 0h3v3h-3z"/></svg>
+    </button>
+    <button id="settings" class="icon" title="Settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.7 7.7 0 0 0-1.7-1l-.4-2.6h-4l-.4 2.6a7.7 7.7 0 0 0-1.7 1l-2.5-1-2 3.5L4.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.7 7.7 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.7 7.7 0 0 0 1.7-1l2.5 1 2-3.5zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg>
+    </button>
+  </header>
+
+  <section class="next" id="nextBox">
+    <div class="top">
+      <span class="label" id="nextLabel">Next prayer</span>
+      <span class="hijri" id="hijri"></span>
+    </div>
+    <div class="row">
+      <div>
+        <div class="name"><span id="nextName">—</span><span class="tag" id="tag" hidden></span></div>
+        <div class="time"><span id="nextTime"></span> <span class="countdown" id="countdown"></span></div>
+      </div>
+      <div class="ar" id="nextAr" lang="ar"></div>
+    </div>
+    <svg class="arc" id="arc" viewBox="0 0 284 64" role="img" aria-label="The sun's path through today's prayers"></svg>
+  </section>
+
+  <p class="occasion" id="occasion" hidden><span class="o-dot"></span><span><b id="oTitle"></b><span id="oNote"></span></span></p>
+  <p class="error" id="error" hidden></p>
+  <button id="stop" class="danger" hidden>■ Stop athan</button>
+
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button role="tab" id="t-today" aria-controls="today" aria-selected="true">Today</button>
+    <button role="tab" id="t-tracker" aria-controls="tracker" aria-selected="false">Tracker</button>
+    <button role="tab" id="t-qibla" aria-controls="qibla" aria-selected="false">Qibla</button>
+    <button role="tab" id="t-dhikr" aria-controls="dhikr" aria-selected="false">Dhikr</button>
+  </nav>
+
+  <section class="panel" id="today" role="tabpanel" aria-labelledby="t-today">
+    <ul id="list" aria-label="Today's prayer times"></ul>
+  </section>
+
+  <section class="panel" id="tracker" role="tabpanel" aria-labelledby="t-tracker" hidden>
+    <div class="card">
+      <div class="top">
+        <span class="label">This week</span>
+        <span class="streak" id="streak"></span>
+      </div>
+      <div class="days" id="days"></div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="card">
+      <div class="top">
+        <span class="label">Last 4 weeks</span>
+        <span class="hint" id="missed"></span>
+      </div>
+      <div class="heat" id="heat" role="img" aria-label="Prayers marked over the last 28 days"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="qibla" role="tabpanel" aria-labelledby="t-qibla" hidden>
+    <div class="qibla">
+      <svg id="compass" viewBox="0 0 200 200" aria-hidden="true"></svg>
+      <div class="q-info">
+        <div class="q-deg" id="qDeg">—</div>
+        <div class="q-sub" id="qSub"></div>
+        <div class="q-km" id="qKm"></div>
+      </div>
+    </div>
+    <p class="q-tip" id="qTip"></p>
+  </section>
+
+  <section class="panel" id="dhikr" role="tabpanel" aria-labelledby="t-dhikr" hidden>
+    <div class="phases" id="phases"></div>
+    <button class="bead" id="bead" aria-describedby="dEn">
+      <svg viewBox="0 0 160 160" aria-hidden="true">
+        <circle class="track" cx="80" cy="80" r="72"/>
+        <circle class="fill" id="dRing" cx="80" cy="80" r="72" pathLength="100"/>
+      </svg>
+      <span class="d-ar" id="dAr" lang="ar"></span>
+      <span class="d-count" id="dCount">0</span>
+      <span class="d-of" id="dOf"></span>
+    </button>
+    <p class="d-en" id="dEn"></p>
+    <div class="d-foot">
+      <span class="hint" id="dTotal"></span>
+      <button id="dReset" class="ghost">Reset</button>
+    </div>
+  </section>
+</body>
+</html>

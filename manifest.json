@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "Salah / Namaz: Prayer Reminder",
+  "short_name": "Salah / Namaz",
+  "version": "1.4.0",
+  "description": "Prayer times with the athan: a page-turning prayer card, reminders, Qibla finder, prayer tracker and monthly timetable.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Salah / Namaz: Prayer Reminder",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+A" },
+      "description": "Open Salah / Namaz: Prayer Reminder"
+    },
+    "stop-athan": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "Stop the athan"
+    },
+    "preview-athan": {
+      "description": "Preview the next prayer's card and athan"
+    }
+  },
+  "permissions": [
+    "alarms",
+    "storage",
+    "scripting",
+    "offscreen",
+    "notifications",
+    "geolocation"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ]
+}

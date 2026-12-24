@@ -1,0 +1,231 @@
+:root {
+  --text: #eef0ff;
+  --muted: rgba(238, 240, 255, .66);
+  --card: rgba(8, 10, 32, .38);
+  --line: rgba(255, 255, 255, .12);
+  --gold: var(--t-accent, #e9c46a);
+  --gold-hi: var(--t-accent-hi, var(--gold-hi));
+  --ink: var(--t-ink, var(--ink));
+  --soft: var(--t-soft, var(--soft));
+  --bg: var(--t-bg, #0e1330);
+  --glow: var(--t-glow, #2a2468);
+  --teal: var(--t-teal, #4fd1c5);
+  --red: #ef6f6c;
+}
+
+/* The popup's sky follows the time of day, like the athan overlay. */
+[data-theme="fajr"] {
+  --sky: radial-gradient(120% 70% at 50% 115%, rgba(241, 180, 120, .38), transparent 62%),
+    linear-gradient(180deg, #0b1438 0%, #1c2a63 55%, #3a3f78 100%);
+}
+[data-theme="dhuhr"] {
+  --sky: radial-gradient(90% 60% at 88% -10%, rgba(255, 240, 190, .4), transparent 60%),
+    linear-gradient(180deg, #1f5fae 0%, #1a4688 50%, #13305f 100%);
+}
+[data-theme="asr"] {
+  --sky: radial-gradient(100% 70% at 85% -5%, rgba(255, 196, 120, .4), transparent 60%),
+    linear-gradient(180deg, #8a4a1f 0%, #5a2e2a 52%, #2a1a35 100%);
+}
+[data-theme="maghrib"] {
+  --sky: radial-gradient(120% 70% at 50% 115%, rgba(240, 120, 130, .42), transparent 62%),
+    linear-gradient(180deg, #1c0d33 0%, #4a1542 55%, #7a1f45 100%);
+}
+[data-theme="isha"] {
+  --sky: radial-gradient(120% 80% at 80% 0%, #2a2468 0%, #0e1330 60%);
+}
+/* The theme's own night sky, when the popup isn't following the time of day. */
+:root[data-time-sky="false"] body {
+  --sky: radial-gradient(120% 80% at 80% 0%, var(--glow) 0%, var(--bg) 60%);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  width: 340px;
+  padding: 14px;
+  font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--sky) var(--bg);
+}
+
+header { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
+header img { border-radius: 10px; margin-right: 4px; }
+.who { flex: 1; min-width: 0; }
+h1 { font-size: 16px; margin: 0; letter-spacing: .02em; }
+#loc { margin: 0; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+button {
+  font: inherit; color: inherit; cursor: pointer; border: 1px solid var(--line);
+  background: rgba(255,255,255,.04); border-radius: 10px; padding: 8px 12px;
+  transition: background .15s, border-color .15s, transform .1s;
+}
+button:hover { background: rgba(255,255,255,.1); }
+button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+button.icon { padding: 7px; display: grid; place-items: center; color: var(--muted); }
+button.icon:hover { color: var(--text); }
+button.danger { background: var(--red); color: #fff; border-color: transparent; font-weight: 600; width: 100%; padding: 10px; margin-bottom: 12px; }
+button.ghost { border-color: transparent; background: transparent; color: var(--muted); padding: 4px 8px; font-size: 12px; }
+button.ghost:hover { color: var(--text); background: rgba(255,255,255,.08); }
+
+.label { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.hint { font-size: 12px; color: var(--muted); }
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+
+.next {
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid var(--line);
+  border-radius: 14px; padding: 12px 14px 8px; margin-bottom: 12px;
+}
+.hijri { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.next .row { display: flex; justify-content: space-between; align-items: center; }
+.next .name { font-size: 24px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.next .time { color: var(--muted); }
+.next .ar { font: 32px/1.2 "Amiri", "Noto Naskh Arabic", "Traditional Arabic", "Geeza Pro", serif; color: var(--gold); }
+.countdown { font-variant-numeric: tabular-nums; color: var(--teal); font-weight: 600; }
+.tag {
+  font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 999px; color: var(--ink); background: var(--gold);
+}
+
+.arc { display: block; width: 100%; height: auto; margin-top: 6px; overflow: visible; }
+.arc .horizon { stroke: rgba(255, 255, 255, .16); stroke-width: 1; }
+.arc .path { fill: none; stroke: rgba(255, 255, 255, .22); stroke-width: 1.2; stroke-dasharray: 2 3; }
+.arc .done { fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; opacity: .85; }
+.arc .mark { fill: rgba(255, 255, 255, .55); }
+.arc .mark.past { fill: var(--gold); }
+.arc .mark.next { fill: var(--gold); stroke: color-mix(in srgb, var(--gold) 45%, transparent); stroke-width: 4; }
+.arc .sun { fill: #ffe2a0; }
+.arc .moon { fill: #e6ebff; }
+
+/* ---------------------------------------------------------------- tabs */
+
+.tabs {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 3px; margin-bottom: 10px;
+  background: rgba(0, 0, 0, .22); border: 1px solid var(--line); border-radius: 12px;
+}
+.tabs button { border: 0; background: transparent; padding: 6px 0; border-radius: 9px; font-size: 13px; color: var(--muted); }
+.tabs button:hover { color: var(--text); background: rgba(255, 255, 255, .06); }
+.tabs button[aria-selected="true"] { background: rgba(255, 255, 255, .14); color: var(--text); font-weight: 600; }
+.panel { min-height: 262px; animation: rise .22s ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .panel { animation: none; } }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+.card + .card, .stats + .card, .card + .stats { margin-top: 8px; }
+
+/* ---------------------------------------------------------------- today */
+
+ul { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+li {
+  display: grid; grid-template-columns: 20px 1fr auto auto 30px; align-items: center; gap: 10px;
+  padding: 6px 8px 6px 10px; background: var(--card);
+}
+li + li { border-top: 1px solid var(--line); }
+li .ar { font: 17px "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif; color: var(--muted); }
+li .t { font-variant-numeric: tabular-nums; font-weight: 600; }
+li.past > :not(.check) { opacity: .5; }
+li.off .t { text-decoration: line-through; opacity: .6; }
+li.is-next { background: rgba(255, 255, 255, .09); box-shadow: inset 3px 0 0 var(--gold); }
+li.extra { opacity: .55; font-size: 13px; padding-top: 4px; padding-bottom: 4px; }
+li.extra .ar { font-size: 15px; }
+li button.play { padding: 4px 0; width: 30px; font-size: 11px; color: var(--muted); }
+
+/* Tick a prayer off once its time has come. */
+.check {
+  width: 20px; height: 20px; padding: 0; border-radius: 50%; display: grid; place-items: center;
+  border: 1.5px solid rgba(255, 255, 255, .35); background: transparent; color: transparent;
+}
+.check svg { width: 12px; height: 12px; }
+.check[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.check[aria-pressed="true"]:not(:disabled) { animation: pop .3s ease-out; }
+@keyframes pop { 50% { transform: scale(1.25); } }
+.check:disabled { opacity: .3; cursor: default; }
+.check:disabled:hover { background: transparent; }
+
+/* ---------------------------------------------------------------- tracker */
+
+.streak { font-size: 12px; color: var(--gold); font-weight: 600; }
+.days { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 6px; }
+.day { display: grid; justify-items: center; gap: 2px; font-size: 11px; color: var(--muted); }
+.day.today { color: var(--text); font-weight: 600; }
+.day svg { width: 28px; height: 28px; }
+.day .seg { fill: none; stroke: rgba(255, 255, 255, .16); stroke-width: 3.2; stroke-linecap: round; }
+.day .seg.on { stroke: var(--gold); }
+.day .core { fill: var(--gold); }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+.stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 11px; color: var(--muted); }
+
+.heat { display: grid; grid-template-columns: 16px repeat(28, 1fr); gap: 2px; margin-top: 8px; align-items: center; }
+.heat .k { font-size: 10px; color: var(--muted); }
+.heat i { aspect-ratio: 1; border-radius: 2px; background: rgba(255, 255, 255, .09); }
+.heat i.on { background: var(--gold); }
+.heat i.future { background: transparent; outline: 1px dashed rgba(255, 255, 255, .08); outline-offset: -1px; }
+#missed { font-size: 11px; }
+
+/* ---------------------------------------------------------------- qibla */
+
+.qibla { display: grid; grid-template-columns: 172px 1fr; gap: 12px; align-items: center; margin-top: 4px; }
+#compass { width: 172px; height: 172px; overflow: visible; }
+#compass .rim { fill: rgba(8, 10, 32, .45); stroke: var(--line); stroke-width: 1.5; }
+#compass .inner { fill: none; stroke: rgba(255, 255, 255, .07); }
+#compass .tick { stroke: rgba(255, 255, 255, .28); stroke-width: 1; }
+#compass .tick.major { stroke: rgba(255, 255, 255, .6); stroke-width: 1.6; }
+#compass text { fill: var(--muted); font: 600 12px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+#compass text.n { fill: var(--red); }
+#compass .needle { stroke: var(--gold); stroke-width: 3; stroke-linecap: round; }
+#compass .tail { stroke: rgba(255, 255, 255, .25); stroke-width: 3; stroke-linecap: round; }
+#compass .hub { fill: var(--gold); }
+#compass .sector { fill: color-mix(in srgb, var(--gold) 14%, transparent); }
+#compass .sunray { stroke: rgba(255, 217, 138, .5); stroke-width: 1.2; stroke-dasharray: 2 3; }
+#compass .sun { fill: #ffd98a; }
+.q-deg { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+.q-sub { color: var(--muted); font-size: 12px; margin-top: 4px; }
+.q-km { color: var(--gold); font-weight: 600; margin-top: 10px; font-size: 13px; }
+.q-tip { margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+.q-tip b { color: var(--text); }
+
+/* ---------------------------------------------------------------- dhikr */
+
+.phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.phase { text-align: center; font-size: 11px; color: var(--muted); padding: 5px 4px; border-radius: 10px; border: 1px solid transparent; }
+.phase b { display: block; font-size: 13px; color: var(--text); font-weight: 600; }
+.phase.on { border-color: var(--line); background: rgba(255, 255, 255, .07); }
+.phase.done b::after { content: " ✓"; color: var(--gold); }
+
+.bead {
+  position: relative; display: grid; place-items: center; align-content: center; width: 168px; height: 168px;
+  margin: 10px auto 0; padding: 0; border-radius: 50%; border: 0; background: radial-gradient(circle at 50% 35%, rgba(255,255,255,.12), rgba(8,10,32,.35) 70%);
+  box-shadow: inset 0 0 0 1px var(--line), 0 10px 30px -14px rgba(0, 0, 0, .6); user-select: none;
+}
+.bead:hover { background: radial-gradient(circle at 50% 35%, rgba(255,255,255,.16), rgba(8,10,32,.35) 70%); }
+.bead:active { transform: scale(.97); }
+.bead svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.bead .track { fill: none; stroke: rgba(255, 255, 255, .1); stroke-width: 6; }
+.bead .fill { fill: none; stroke: var(--gold); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 0 100; transition: stroke-dasharray .25s ease-out; }
+.d-ar { font: 22px/1.3 "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif; color: var(--gold); }
+.d-count { font-size: 38px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.05; }
+.d-of { font-size: 11px; color: var(--muted); }
+.d-en { text-align: center; margin: 8px 0 0; color: var(--muted); font-size: 12.5px; min-height: 18px; }
+.d-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+
+.error { background: rgba(239,111,108,.15); border: 1px solid rgba(239,111,108,.4); color: #ffc9c7; border-radius: 10px; padding: 8px 10px; margin: 0 0 12px; font-size: 13px; }
+.error.soft { background: color-mix(in srgb, var(--gold) 12%, transparent); border-color: color-mix(in srgb, var(--gold) 35%, transparent); color: var(--soft); }
+.error a { color: #fff; }
+
+/* ---------------------------------------------------------------- occasion strip */
+
+.occasion {
+  display: flex; gap: 10px; align-items: center; margin: 0 0 12px; padding: 8px 12px; border-radius: 12px;
+  background: var(--card); border: 1px solid var(--line); font-size: 12.5px;
+}
+.occasion b { display: block; font-size: 13px; }
+.occasion #oNote { color: var(--muted); }
+.o-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 18%, transparent); }
+.occasion.fast .o-dot { background: var(--teal); box-shadow: 0 0 0 4px rgba(79, 209, 197, .18); }
+.occasion.night .o-dot { background: #b9a8ff; box-shadow: 0 0 0 4px rgba(185, 168, 255, .2); }
+.occasion.eid { border-color: color-mix(in srgb, var(--gold) 50%, transparent); background: linear-gradient(90deg, color-mix(in srgb, var(--gold) 20%, transparent), var(--card)); }

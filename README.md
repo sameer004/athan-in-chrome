@@ -1,4 +1,4 @@
-# Athan in Chrome
+# Salah / Namaz: Prayer Reminder
 
 A Chrome extension that announces each prayer time with the athan and an animated prayer card. The card turns its page over the tab you're using.
 

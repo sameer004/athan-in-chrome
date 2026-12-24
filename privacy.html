@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy · Salah / Namaz: Prayer Reminder</title>
+  <script src="theme-boot.js"></script>
+  <link rel="stylesheet" href="timetable.css">
+  <style>
+    main { max-width: 760px; }
+    h2 { font-size: 18px; margin: 28px 0 8px; color: var(--gold); }
+    p, li { color: var(--text); }
+    .muted { color: var(--muted); }
+    a { color: var(--gold); }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="options.html">← Back to settings</a>
+    <header>
+      <img src="icons/icon128.png" alt="" width="48" height="48">
+      <div class="grow">
+        <h1>Privacy policy</h1>
+        <p class="muted" style="margin:2px 0 0">Salah / Namaz: Prayer Reminder · last updated 30 October 2026</p>
+      </div>
+    </header>
+
+    <p>Salah / Namaz: Prayer Reminder has no account, no analytics and no advertising, and the developer runs no servers. The developer never receives, sees or stores any of your data.</p>
+
+    <h2>What is stored, and where</h2>
+    <ul>
+      <li><b>Your settings and prayer tracker</b> are kept in Chrome's storage. If you're signed in to Chrome with sync on, Chrome syncs them across your browsers.</li>
+      <li><b>Prayer times</b> for the current and next month are cached on this device so the extension works offline.</li>
+      <li><b>Your tasbih count</b> stays on this device.</li>
+    </ul>
+
+    <h2>What is sent to other services</h2>
+    <ul>
+      <li><b>Aladhan</b> (<a href="https://aladhan.com" target="_blank" rel="noopener">aladhan.com</a>) receives your coordinates (or city name), calculation method and adjustments to calculate prayer times. It is called about once a month.</li>
+      <li><b>Open-Meteo</b> (<a href="https://open-meteo.com" target="_blank" rel="noopener">open-meteo.com</a>) receives the text you type into the city search, to suggest matching cities.</li>
+    </ul>
+    <p>Nothing else leaves your browser. Your precise location is only read when you press “Detect my location”, and Chrome asks for your permission first.</p>
+
+    <h2>Why the extension asks for each permission</h2>
+    <ul>
+      <li><b>Read and change data on all websites</b>: shows the prayer card and reminder over the tab you're using, and pauses videos in your tabs before the athan. With “Keep quiet during meetings” on, it checks your open tabs' addresses, on your device, for a Meet, Zoom or Teams call. The extension doesn't read, collect or send page content or browsing history.</li>
+      <li><b>Alarms</b>: wakes the extension at each prayer time.</li>
+      <li><b>Notifications</b>: shows a notification when the prayer card can't be shown, or when you're in a meeting.</li>
+      <li><b>Offscreen</b>: plays the athan audio in the background.</li>
+      <li><b>Geolocation</b>: only when you choose to detect your location.</li>
+      <li><b>Storage</b>: keeps your settings and tracker.</li>
+      <li><b>Scripting</b>: shows the prayer card and pauses media, as described above.</li>
+    </ul>
+
+    <h2>Your control</h2>
+    <p>Your data is never sold or shared, and is used only to show prayer times and the features above. You can export or import it from Settings → About. Removing the extension deletes everything it stored on this device.</p>
+  </main>
+</body>
+</html>

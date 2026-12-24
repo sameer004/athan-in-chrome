@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prayer Timetable · Salah / Namaz: Prayer Reminder</title>
+  <script src="theme-boot.js"></script>
+  <link rel="stylesheet" href="timetable.css">
+  <script type="module" src="timetable.js"></script>
+</head>
+<body>
+  <main>
+    <a class="back no-print" href="options.html">← Back to settings</a>
+    <header>
+      <img src="icons/icon128.png" alt="" width="48" height="48">
+      <div class="grow">
+        <h1 id="title">Prayer timetable</h1>
+        <p id="sub">—</p>
+      </div>
+      <div class="tools no-print">
+        <div class="nav">
+          <button id="prev" aria-label="Previous month">‹</button>
+          <button id="now">This month</button>
+          <button id="next" aria-label="Next month">›</button>
+        </div>
+        <button id="ics">⤓ Add to calendar (.ics)</button>
+        <button id="print" class="primary">⎙ Print</button>
+      </div>
+    </header>
+
+    <p class="banner" id="banner" hidden></p>
+    <div class="highlights" id="highlights" aria-label="This month's occasions" hidden></div>
+    <p class="error" id="error" hidden></p>
+
+    <div class="table-wrap">
+      <table id="table" aria-describedby="sub">
+        <thead>
+          <tr>
+            <th scope="col" class="date">Date</th>
+            <th scope="col" class="hij">Hijri</th>
+            <th scope="col">Fajr<small lang="ar">الفجر</small></th>
+            <th scope="col" class="dim">Sunrise<small lang="ar">الشروق</small></th>
+            <th scope="col">Dhuhr<small lang="ar">الظهر</small></th>
+            <th scope="col">Asr<small lang="ar">العصر</small></th>
+            <th scope="col">Maghrib<small lang="ar">المغرب</small></th>
+            <th scope="col">Isha<small lang="ar">العشاء</small></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="foot" id="foot"></p>
+  </main>
+</body>
+</html>

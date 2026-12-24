@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salah / Namaz: Prayer Reminder · Settings</title>
+  <script src="theme-boot.js"></script>
+  <link rel="stylesheet" href="options.css">
+  <script type="module" src="options.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icons/icon128.png" alt="" width="56" height="56">
+      <div class="grow">
+        <h1>Salah / Namaz: Prayer Reminder</h1>
+        <p>Prayer times for your location, announced with a page-turning prayer card and the athan.</p>
+      </div>
+      <nav class="links">
+        <a href="timetable.html">📅 Timetable</a>
+        <a href="#" id="shortcuts">⌨ Shortcuts</a>
+        <a href="welcome.html">✦ Setup guide</a>
+      </nav>
+    </header>
+
+    <div class="cols">
+      <div class="col">
+        <section class="card">
+          <h2>Location</h2>
+          <div class="seg" role="radiogroup" aria-label="Location mode">
+            <label><input type="radio" name="mode" value="auto"> Detect automatically</label>
+            <label><input type="radio" name="mode" value="city"> Search a city</label>
+          </div>
+
+          <div id="autoBox" class="mode-box">
+            <button id="detect" class="primary">Detect my location</button>
+            <span class="hint" id="autoStatus"></span>
+          </div>
+
+          <div id="cityBox" class="mode-box" hidden>
+            <label class="field search"><span>City</span>
+              <input id="city" placeholder="Start typing, e.g. London" autocomplete="off" spellcheck="false">
+              <ul class="suggest" id="citySuggest" hidden></ul>
+            </label>
+            <span class="hint" id="cityStatus"></span>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Calculation</h2>
+          <label class="field"><span>Method</span><select id="method"></select></label>
+          <label class="field"><span>Asr time</span>
+            <select id="school">
+              <option value="0">Standard (Shafi'i, Maliki, Hanbali)</option>
+              <option value="1">Hanafi (later Asr)</option>
+            </select>
+          </label>
+          <p class="hint small">Times not matching your mosque? Adjust each prayer by a few minutes under <b>Each prayer</b>.</p>
+        </section>
+
+        <section class="card">
+          <h2>Today</h2>
+          <p class="hint" id="status">—</p>
+          <table id="today" hidden><tbody></tbody></table>
+        </section>
+      </div>
+
+      <div class="col">
+        <section class="card">
+          <h2>Athan &amp; animation</h2>
+          <label class="field"><span>Volume <output id="volOut"></output></span>
+            <input type="range" id="volume" min="0" max="1" step="0.05">
+          </label>
+          <label class="field" id="lenField"><span>Short Athan: <output id="lenOut"></output></span>
+            <input type="range" id="athanSeconds" min="10" max="155" step="5">
+          </label>
+          <div class="actions">
+            <button id="testAthan" data-sound="athan">▶ Test athan</button>
+            <button id="testTone" data-sound="tone">▶ Test tone</button>
+            <button id="preview">▶ Preview animation</button>
+          </div>
+          <hr>
+          <div class="field"><span>How the athan appears</span>
+            <div class="seg" id="athanStyle" role="radiogroup" aria-label="How the athan appears">
+              <label><input type="radio" name="athanStyle" value="full"> Full page</label>
+              <label><input type="radio" name="athanStyle" value="banner"> Corner banner</label>
+              <label><input type="radio" name="athanStyle" value="none"> Notification</label>
+            </div>
+            <p class="hint small" id="styleHint"></p>
+          </div>
+          <label class="check"><input type="checkbox" id="athanWords"> Show the words of the athan on the card as it plays, then the dua after it</label>
+          <label class="check"><input type="checkbox" id="pauseMedia"> Pause videos and audio in all tabs before the athan (muting anything that can't be paused)</label>
+          <label class="check"><input type="checkbox" id="stopOnClose"> Stop the athan when I close the animation (Esc)</label>
+          <label class="check"><input type="checkbox" id="quietInMeetings"> Keep quiet during meetings (Google Meet, Zoom, Teams): show a notification instead</label>
+        </section>
+
+        <section class="card">
+          <h2>Reminders</h2>
+          <label class="field"><span>Remind me before each prayer</span>
+            <select id="reminder">
+              <option value="0">Off</option>
+              <option value="5">5 minutes before</option>
+              <option value="10">10 minutes before</option>
+              <option value="15">15 minutes before</option>
+              <option value="20">20 minutes before</option>
+              <option value="30">30 minutes before</option>
+            </select>
+          </label>
+          <label class="check"><input type="checkbox" id="badgeCountdown"> Show a countdown on the toolbar icon in the last hour before a prayer</label>
+          <label class="check"><input type="checkbox" id="eveReminders"> The evening before Eid, Arafah, Ashura and the start of Ramadan, remind me (with the suhoor time for fasts)</label>
+          <label class="check"><input type="checkbox" id="sunnahFasts"> Include the weekly sunnah fasts: Mondays, Thursdays and the three white days</label>
+          <p class="hint small">In Ramadan the Fajr and Maghrib reminders become “Suhoor ends” and “Iftar”.</p>
+        </section>
+      </div>
+
+      <div class="col">
+        <section class="card">
+          <h2>Each prayer</h2>
+          <p class="hint small">How each prayer is announced, and a manual adjustment in minutes.</p>
+          <div class="prayers" id="prayers"></div>
+        </section>
+
+        <section class="card">
+          <h2>Appearance</h2>
+          <div class="themes" id="themes" role="radiogroup" aria-label="Colour theme"></div>
+          <label class="check"><input type="checkbox" id="timeSky"> Popup sky follows the time of day (dawn, noon, sunset, night) instead of the theme</label>
+        </section>
+
+        <section class="card about">
+          <h2>About</h2>
+          <p><b>Salah / Namaz: Prayer Reminder</b> <span id="version"></span></p>
+          <p class="hint small">Prayer times are calculated by <a href="https://aladhan.com" target="_blank" rel="noopener">Aladhan</a>; city search by <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. Your location is sent only to these services to look up times. Your settings and prayer tracker stay in your browser — <a href="privacy.html">privacy policy</a>.</p>
+          <div class="actions">
+            <button id="export">Export data</button>
+            <button id="import">Import data</button>
+            <input type="file" id="importFile" accept="application/json" hidden>
+          </div>
+          <p class="hint small" id="dataStatus"></p>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome · Salah / Namaz: Prayer Reminder</title>
+  <script src="theme-boot.js"></script>
+  <link rel="stylesheet" href="welcome.css">
+  <script type="module" src="welcome.js"></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"><div class="stars"></div><div class="glow"></div></div>
+  <main>
+    <ol class="dots" aria-label="Setup progress">
+      <li class="on"><span>Welcome</span></li>
+      <li><span>Location</span></li>
+      <li><span>Sound</span></li>
+      <li><span>Ready</span></li>
+    </ol>
+
+    <!-- 1 -->
+    <section class="step" data-step="0">
+      <img src="icons/icon128.png" alt="" width="96" height="96" class="logo">
+      <p class="ar-hero" lang="ar">السَّلَامُ عَلَيْكُمْ</p>
+      <h1>Welcome to Salah / Namaz: Prayer Reminder</h1>
+      <p class="lead">Never miss a prayer while you work. At each prayer time the athan plays with a full-page card or a small corner banner, your choice. It stays quiet in meetings.</p>
+      <ul class="features">
+        <li><b>Accurate times</b><span>23 calculation methods, Hanafi Asr, per-prayer adjustments</span></li>
+        <li><b>Gentle by design</b><span>Reminders, short athan, a soft tone or a silent card</span></li>
+        <li><b>More than an alarm</b><span>Qibla finder, prayer tracker, tasbih, monthly timetable</span></li>
+      </ul>
+      <div class="actions"><button class="primary big" data-go="1">Get started →</button></div>
+    </section>
+
+    <!-- 2 -->
+    <section class="step" data-step="1" hidden>
+      <h2>Where are you?</h2>
+      <p class="lead">Prayer times depend on your location. It is only used to look up times; it is never shared with anyone else.</p>
+      <div class="choices two">
+        <button class="choice" id="detect">
+          <span class="ico">◎</span><b>Use my location</b><span>Chrome will ask for permission</span>
+        </button>
+        <div class="choice search">
+          <span class="ico">⌕</span><b>Search a city</b>
+          <input id="city" placeholder="e.g. London, Karachi, Toronto" autocomplete="off" spellcheck="false" aria-label="City">
+          <ul class="suggest" id="citySuggest" hidden></ul>
+        </div>
+      </div>
+      <p class="status" id="locStatus" role="status"></p>
+      <ul class="times" id="times" hidden></ul>
+      <div class="actions">
+        <button class="ghost" data-go="0">← Back</button>
+        <button class="primary" id="locNext" data-go="2" disabled>Continue →</button>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="step" data-step="2" hidden>
+      <h2>How should we call you to prayer?</h2>
+      <p class="lead">You can change this for each prayer later, for example a soft tone for Fajr.</p>
+      <div class="choices four" role="radiogroup" aria-label="Alert style">
+        <label class="choice"><input type="radio" name="style" value="full"><span class="ico">۞</span><b>Full athan</b><span>About 2½ minutes</span></label>
+        <label class="choice"><input type="radio" name="style" value="short"><span class="ico">◔</span><b>Short athan</b><span>The first 30 seconds, faded out</span></label>
+        <label class="choice"><input type="radio" name="style" value="tone"><span class="ico">♪</span><b>Gentle tone</b><span>A soft five-second chime</span></label>
+        <label class="choice"><input type="radio" name="style" value="silent"><span class="ico">▢</span><b>Silent card</b><span>The prayer card, no sound</span></label>
+      </div>
+      <h3 class="sub">How should it appear on your screen?</h3>
+      <div class="choices three" role="radiogroup" aria-label="How the athan appears">
+        <label class="choice"><input type="radio" name="appear" value="full"><span class="ico">▣</span><b>Full-page card</b><span>Stops all videos and audio, pauses what you're doing and plays the athan</span></label>
+        <label class="choice"><input type="radio" name="appear" value="banner"><span class="ico">◲</span><b>Corner banner</b><span>A small notification slides up bottom-right and the athan plays. Keep working</span></label>
+        <label class="choice"><input type="radio" name="appear" value="none"><span class="ico">🔔</span><b>Notification only</b><span>A quiet system notification, nothing over your page</span></label>
+      </div>
+      <div class="row">
+        <label class="check">Remind me
+          <select id="reminder">
+            <option value="0">never</option>
+            <option value="5">5 min before</option>
+            <option value="10" selected>10 min before</option>
+            <option value="15">15 min before</option>
+            <option value="30">30 min before</option>
+          </select>
+        </label>
+      </div>
+      <div class="actions">
+        <button class="ghost" data-go="1">← Back</button>
+        <button id="hear">▶ Hear it</button>
+        <button class="primary" data-go="3">Continue →</button>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="step" data-step="3" hidden>
+      <div class="done">✓</div>
+      <h2>You're all set</h2>
+      <p class="lead" id="nextLine">The athan will play at each prayer time.</p>
+      <div class="pin">
+        <div class="pin-art" aria-hidden="true">
+          <span class="bar"><i></i><i></i><i class="puzzle">⧉</i></span>
+          <span class="menu"><img src="icons/icon16.png" alt=""> Salah / Namaz: Prayer Reminder <i class="pinned">📌</i></span>
+        </div>
+        <div>
+          <b>Pin it to your toolbar</b>
+          <p>Click the puzzle icon in Chrome's toolbar, then the pin next to <em>Salah / Namaz: Prayer Reminder</em>. The icon counts down the last hour before each prayer.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="tryIt">▶ Try the prayer card</button>
+        <button class="ghost" id="openSettings">All settings</button>
+        <button class="primary" id="finish">Done</button>
+      </div>
+      <p class="kbd">Shortcuts: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> opens the popup · <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> stops the athan</p>
+    </section>
+  </main>
+</body>
+</html>
