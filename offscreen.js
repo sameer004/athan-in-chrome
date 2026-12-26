@@ -7,7 +7,7 @@ chrome.runtime.onMessage.addListener((msg) => {
 
   if (msg.type === 'play') {
     audio?.pause();
-    const a = (audio = new Audio(chrome.runtime.getURL(msg.src || 'assets/athan.mp3')));
+    const a = (audio = new Audio(chrome.runtime.getURL(msg.src || 'assets/Adhan4.m4a')));
     const volume = Math.min(1, Math.max(0, msg.volume ?? 0.85));
     a.volume = volume;
     a.addEventListener('playing', () => chrome.runtime.sendMessage({ type: 'athan:started' }), { once: true });

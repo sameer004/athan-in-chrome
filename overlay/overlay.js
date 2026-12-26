@@ -45,7 +45,7 @@
     Isha: ['And seek help through patience and prayer.', 'Qur’an 2:45']
   };
 
-  // The words of the athan, cued to assets/athan.mp3 (seconds from the start of the recording, where each phrase begins).
+  // The words of the athan, cued to the old athan recording (currently unused: words are switched off) (seconds from the start of the recording, where each phrase begins).
   const TAKBIR = ['اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ', 'Allah is the Greatest, Allah is the Greatest'];
   const SHAHADA = ['أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ', 'I bear witness that there is no god but Allah'];
   const RASUL = ['أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ', 'I bear witness that Muhammad is the Messenger of Allah'];

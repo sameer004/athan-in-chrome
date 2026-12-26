@@ -233,7 +233,7 @@ No login is needed.
 
 ## 6. Before you press "Submit for review"
 
-- [ ] **Athan audio rights.** `assets/athan.mp3` must be a recording you're allowed to distribute (your own, public-domain, or licensed). This is the most common reason a submission like this gets rejected.
+- [ ] **Athan audio rights.** `assets/Adhan4.m4a` must be a recording you're allowed to distribute (your own, public-domain, or licensed). This is the most common reason a submission like this gets rejected.
 - [ ] Privacy policy is live at a public URL and pasted in the Privacy tab.
 - [ ] Your contact email is verified.
 - [ ] The version in `manifest.json` is higher than any version already uploaded.

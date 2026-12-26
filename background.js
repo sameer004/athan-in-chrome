@@ -259,7 +259,8 @@ async function triggerAthan(prayer, iso, { preview = false } = {}) {
     location: locationLabel(settings.location),
     preview,
     stopOnClose: settings.stopOnClose,
-    words: settings.athanWords && alert === 'athan',
+    // The word cues were timed to the old recording, so no recording shows them for now.
+    words: settings.athanWords && alert === 'athan' && false,
     sound: alert,
     dayKey: dayKey(new Date(at))
   };
@@ -570,7 +571,7 @@ async function startAudio(id) {
   await ensureOffscreen();
   await chrome.runtime.sendMessage({
     target: 'offscreen', type: 'play', volume,
-    src: SOUND_FILES[sound] || SOUND_FILES.athan,
+    src: SOUND_FILES[sound === 'athan' && run.payload?.prayer === 'Fajr' ? 'athanFajr' : sound] || SOUND_FILES.athan,
     limit: sound === 'tone' ? 0 : athanSeconds
   });
 }
