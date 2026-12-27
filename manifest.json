@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Salah / Namaz: Prayer Reminder",
   "short_name": "Salah / Namaz",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Prayer times with the athan: a page-turning prayer card, reminders, Qibla finder, prayer tracker and monthly timetable.",
   "minimum_chrome_version": "116",
   "icons": {

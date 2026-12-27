@@ -45,7 +45,7 @@
     Isha: ['And seek help through patience and prayer.', 'Qur’an 2:45']
   };
 
-  // The words of the athan, cued to the recordings (Adhan4.m4a, and AdhanFajr.m4a for Fajr).
+  // The words of the athan, cued to the recordings (Adhan.m4a, and AdhanFajr.m4a for Fajr).
   const TAKBIR = ['اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ', 'Allah is the Greatest, Allah is the Greatest'];
   const SHAHADA = ['أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ', 'I bear witness that there is no god but Allah'];
   const RASUL = ['أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ', 'I bear witness that Muhammad is the Messenger of Allah'];
@@ -55,9 +55,8 @@
   const LAILAHA = ['لَا إِلَٰهَ إِلَّا اللَّهُ', 'There is no god but Allah'];
   // Seconds from the start of each recording at which each phrase begins (a beat early, so the words are up as it is sung).
   const ATHAN_LINES = [
-    [0.2, TAKBIR], [5.6, TAKBIR], [20.6, SHAHADA], [35.6, SHAHADA], [52.0, RASUL], [68.0, RASUL],
-    [82.1, SALAH], [95.2, SALAH], [107.0, FALAH], [118.6, FALAH], [131.8, TATHWIB], [144.6, TATHWIB],
-    [161.4, TAKBIR], [175.3, LAILAHA]
+    [0.0, TAKBIR], [5.2, TAKBIR], [20.0, SHAHADA], [34.6, SHAHADA], [50.9, RASUL], [66.8, RASUL],
+    [80.4, SALAH], [93.3, SALAH], [104.6, FALAH], [115.9, FALAH], [129.0, TAKBIR], [141.7, LAILAHA]
   ];
   const ATHAN_LINES_FAJR = [
     [3.3, TAKBIR], [8.9, TAKBIR], [26.9, SHAHADA], [42.7, SHAHADA], [62.1, RASUL], [72.8, RASUL],
