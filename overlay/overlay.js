@@ -45,16 +45,24 @@
     Isha: ['And seek help through patience and prayer.', 'Qur’an 2:45']
   };
 
-  // The words of the athan, cued to the old athan recording (currently unused: words are switched off) (seconds from the start of the recording, where each phrase begins).
+  // The words of the athan, cued to the recordings (Adhan4.m4a, and AdhanFajr.m4a for Fajr).
   const TAKBIR = ['اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ', 'Allah is the Greatest, Allah is the Greatest'];
   const SHAHADA = ['أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ', 'I bear witness that there is no god but Allah'];
   const RASUL = ['أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ', 'I bear witness that Muhammad is the Messenger of Allah'];
   const SALAH = ['حَيَّ عَلَى الصَّلَاةِ', 'Come to prayer'];
   const FALAH = ['حَيَّ عَلَى الْفَلَاحِ', 'Come to success'];
+  const TATHWIB = ['الصَّلَاةُ خَيْرٌ مِنَ النَّوْمِ', 'Prayer is better than sleep'];
+  const LAILAHA = ['لَا إِلَٰهَ إِلَّا اللَّهُ', 'There is no god but Allah'];
+  // Seconds from the start of each recording at which each phrase begins (a beat early, so the words are up as it is sung).
   const ATHAN_LINES = [
-    [2.1, TAKBIR], [7.2, TAKBIR], [19.6, SHAHADA], [31.5, SHAHADA], [46.1, RASUL], [59.7, RASUL],
-    [73.6, SALAH], [83.7, SALAH], [106.2, FALAH], [114.5, FALAH], [133.9, TAKBIR],
-    [141.3, ['لَا إِلَٰهَ إِلَّا اللَّهُ', 'There is no god but Allah']]
+    [0.2, TAKBIR], [5.6, TAKBIR], [20.6, SHAHADA], [35.6, SHAHADA], [52.0, RASUL], [68.0, RASUL],
+    [82.1, SALAH], [95.2, SALAH], [107.0, FALAH], [118.6, FALAH], [131.8, TATHWIB], [144.6, TATHWIB],
+    [161.4, TAKBIR], [175.3, LAILAHA]
+  ];
+  const ATHAN_LINES_FAJR = [
+    [3.3, TAKBIR], [8.9, TAKBIR], [26.9, SHAHADA], [42.7, SHAHADA], [62.1, RASUL], [72.8, RASUL],
+    [96.6, SALAH], [106.8, SALAH], [132.3, FALAH], [143.8, FALAH], [167.9, TATHWIB], [183.7, TATHWIB],
+    [204.6, TAKBIR], [209.8, LAILAHA]
   ];
   const DUA = [
     ['اللَّهُمَّ رَبَّ هَٰذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ', 'O Allah, Lord of this perfect call and of the prayer about to be established,'],
@@ -802,14 +810,15 @@
       // Timers, not rAF, so the words keep pace while the tab is in the background.
       const t0 = performance.now();
       this.line = -1;
+      this.lines = this.p.prayer === 'Fajr' ? ATHAN_LINES_FAJR : ATHAN_LINES;
       this.wordsTimer = setInterval(() => {
         const at = (performance.now() - t0) / 1000;
         let i = this.line;
-        while (i + 1 < ATHAN_LINES.length && ATHAN_LINES[i + 1][0] <= at) i++;
+        while (i + 1 < this.lines.length && this.lines[i + 1][0] <= at) i++;
         if (i === this.line) return;
         this.line = i;
-        const [ar, en] = ATHAN_LINES[i][1];
-        this.showWords(ar, en, `The athan · ${i + 1} / ${ATHAN_LINES.length}`);
+        const [ar, en] = this.lines[i][1];
+        this.showWords(ar, en, `The athan · ${i + 1} / ${this.lines.length}`);
       }, 200);
     }
 
@@ -845,7 +854,7 @@
       this.el.root.classList.remove('ac-playing');
       this.el.q('.ac-status').textContent = this.p.sound === 'athan' || !this.p.sound ? 'Athan complete' : 'Time to pray';
       // The dua follows only an athan that was heard through to its last line.
-      if (this.p.words && this.line === ATHAN_LINES.length - 1) {
+      if (this.p.words && this.line === this.lines.length - 1) {
         for (const [ar, en] of DUA) {
           if (this.dead) return;
           this.showWords(ar, en, 'Dua after the athan · Sahih al-Bukhari 614', { dua: true });

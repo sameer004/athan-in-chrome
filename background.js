@@ -259,8 +259,7 @@ async function triggerAthan(prayer, iso, { preview = false } = {}) {
     location: locationLabel(settings.location),
     preview,
     stopOnClose: settings.stopOnClose,
-    // The word cues were timed to the old recording, so no recording shows them for now.
-    words: settings.athanWords && alert === 'athan' && false,
+    words: settings.athanWords && alert === 'athan',
     sound: alert,
     dayKey: dayKey(new Date(at))
   };
